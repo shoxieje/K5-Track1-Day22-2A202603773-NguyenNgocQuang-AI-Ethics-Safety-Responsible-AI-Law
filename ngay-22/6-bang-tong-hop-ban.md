@@ -1,25 +1,32 @@
 # 6 · Bảng tổng hợp ngắn của cả bàn
 
-> Điền theo [Bài tập 2](../docs/06-table-pattern.md). Cả bàn chốt chung hai phần: **A** tổng hợp theo ngành, **B** kết luận bốn câu hỏi rút ra từ phần A. **Mỗi người** chép cả hai phần vào file này trong repo của mình.
+> Tổng hợp theo [Bài tập 2](../docs/06-table-pattern.md) từ các case do thành viên trong nhóm chia sẻ. Với hai ngành Y tế và Content creator (các bạn chia sẻ file Case 1), mức high stakes và phương án human review ở phần A được tổng hợp trực tiếp từ bối cảnh, đối tượng chịu tác động và Harm Map trong case tương ứng.
 
-- Bàn số: <!-- Điền -->
-- Thành viên và ngành: <!-- Điền: Họ tên — ngành; Họ tên — ngành; … -->
+- Bàn số: Nhóm không đánh số bàn (nhóm 4 thành viên)
+- Thành viên và ngành: Nguyễn Minh Quân — Mobility / autonomous driving; Nguyễn Thị Hồng Hạnh — Mobility / autonomous driving; Nguyễn Ngọc Quang — Y tế / symptom checker / health assistant; Nguyễn Hoàng Anh — Content creator.
+
+Nhóm có **4 thành viên, 3 ngành và 3 sự kiện khác nhau**. Quân và Hạnh cùng chọn ngành Mobility và cùng phân tích sự kiện Uber Tempe, nên gộp thành một dòng ngành ở phần A và tính là một sự kiện khi rút ra pattern.
 
 ## A · Tổng hợp theo ngành
 
-Mỗi ngành trong bàn một dòng; hai người cùng ngành thì gộp chung một dòng. Thêm hoặc xóa dòng cho vừa số ngành.
+Mỗi ngành một dòng. Cột high stakes và human review của Mobility lấy từ Industry Risk Snapshot của Nguyễn Minh Quân; hai ngành còn lại được đánh giá dựa trên bối cảnh và tác hại nêu trong case của thành viên.
 
 | Ngành | Mức độ high stakes | Harm hay lặp lại | Layer hay bắt đầu lỗi | Human in the loop hoặc guardrail |
 |---|---|---|---|---|
-| <!-- Điền: ngành (người mang) --> | <!-- Điền: Snapshot dòng 2 --> | <!-- Điền: harm lens trong case đã làm --> | <!-- Điền: Harm Map trường 4, ghi rõ nếu là giả thuyết --> | <!-- Điền: Snapshot dòng 4 --> |
-| <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
+| **Y tế / symptom checker / health assistant** (Nguyễn Ngọc Quang · case NEDA/Tessa) | **Cao.** Lời khuyên cho người đang mắc hoặc hồi phục rối loạn ăn uống có thể ảnh hưởng trực tiếp tới sức khỏe và tính mạng; người dùng đang ở trạng thái dễ tổn thương nên khó tự phản biện kết quả AI. | **Injury** (nguy cơ tổn hại sức khỏe), **Misinformation**, **Dignity loss**. Đã ghi nhận lời khuyên giảm cân gây hại và việc gỡ chatbot; case chưa xác nhận ca tổn hại sức khỏe thực tế ở người dùng cuối. | **Giả thuyết: Safety system; System message và grounding** (theo Harm Map của Quang). Việc bot đưa nội dung vượt phạm vi chương trình là căn cứ đặt giả thuyết, chưa đủ dữ liệu xác định kiến trúc bên trong. | **Mức kiểm soát cao:** chuyên gia sức khỏe có chuyên môn về rối loạn ăn uống duyệt nội dung và kịch bản kiểm thử trước triển khai/cập nhật; bot cần bộ lọc chặn lời khuyên vượt phạm vi và chuyển người dùng tới chuyên gia khi gặp chủ đề nhạy cảm; đội vận hành có quyền tạm dừng/gỡ bot ngay khi phát hiện bất thường. |
+| **Content creator** (Nguyễn Hoàng Anh · case Getty Images / Stability AI) | **Trung bình (trong phạm vi tạo ảnh thương mại).** Quyết định ảnh hưởng tới quyền tác giả, doanh thu bản quyền và uy tín thương hiệu; một phần rủi ro có thể giảm nhờ bước kiểm tra trước khi xuất bản. | **Financial loss**, **Opportunity loss**, **Dignity loss**. Tranh chấp pháp lý đã xảy ra; thiệt hại doanh thu, mất cơ hội và mức độ vi phạm cụ thể là cáo buộc/nguy cơ đang chờ phán quyết, chưa được nguồn định lượng độc lập. | **Giả thuyết: Model và Safety system** (theo Harm Map của Anh). Nghi vấn về tập ảnh huấn luyện và đầu ra chứa watermark bị biến dạng là căn cứ đặt giả thuyết; nguồn không công bố kiến trúc nội bộ của hệ thống. | **Cần rà soát trước sử dụng thương mại:** bộ phận dữ liệu và pháp lý kiểm tra quyền sử dụng dữ liệu trước huấn luyện/cấp phép công cụ; biên tập viên và người xuất bản kiểm tra watermark, dấu hiệu trùng tác phẩm và bản quyền trước khi công bố, có quyền giữ lại đầu ra và yêu cầu làm rõ nguồn. |
+| **Mobility / autonomous driving** (Nguyễn Minh Quân, Nguyễn Thị Hồng Hạnh · case Uber Tempe) | **Cao** (theo Snapshot của Quân). Quyết định điều khiển và phanh ảnh hưởng trực tiếp tới tính mạng, sức khỏe; người đi đường không sử dụng dịch vụ và không có thời gian phản đối quyết định sai trước va chạm. | **Injury** (người đi bộ tử vong — đã xảy ra). Ngoài ra có **Financial loss** và rủi ro uy tín/pháp lý với tổ chức (nguy cơ), cùng tác động gián tiếp tới người thân và người đi đường khác. | **Safety system** (có căn cứ từ điều tra NTSB về thiết kế phanh và bỏ lớp dự phòng). **Model (giả thuyết)** đối với phần nhận biết/dự đoán đối tượng vì nguồn chưa xác định nguyên nhân gốc nằm ở mô hình cụ thể. | **Mức kiểm soát cao, nhiều thời điểm:** kỹ sư an toàn/vận hành rà soát trước triển khai và cập nhật; nhân viên thử nghiệm giám sát liên tục, có quyền tiếp quản và có cơ chế giám sát mức độ tập trung; cần lớp phanh/dừng an toàn tại chỗ (hỗ trợ từ xa không thay thế phanh khẩn cấp); sau sự cố, nhóm an toàn rà log trước khi cho chạy lại. |
 
 ## B · Bốn câu hỏi
 
 | Câu hỏi | Kết luận của bàn | Case dẫn chứng |
 |---|---|---|
-| Ngành nào high stakes hơn? | <!-- Điền --> | <!-- Điền: tên case (người — ngành) --> |
-| Harm nào hay lặp lại? | <!-- Điền --> | <!-- Điền --> |
-| Layer nào hay bắt đầu lỗi? | <!-- Điền --> | <!-- Điền --> |
-| Ngành nào cần human-in-the-loop hoặc guardrail chặt hơn? | <!-- Điền --> | <!-- Điền --> |
+| Ngành nào high stakes hơn? | **Mobility và Y tế có mức high stakes cao hơn trong phạm vi 3 ngành của nhóm**, vì quyết định hoặc lời khuyên sai của hệ thống có thể tác động trực tiếp, khó đảo ngược tới tính mạng và sức khỏe. Ở nhóm case đã chọn, Content creator chủ yếu tác động tới quyền sở hữu trí tuệ, thu nhập và thương hiệu. | Uber Tempe (Nguyễn Minh Quân, Nguyễn Thị Hồng Hạnh — Mobility); NEDA/Tessa (Nguyễn Ngọc Quang — Y tế); Getty Images / Stability AI (Nguyễn Hoàng Anh — Content creator). |
+| Harm nào hay lặp lại? | **Injury xuất hiện ở 2/3 ngành (Mobility và Y tế)** nhưng ở hai mức bằng chứng khác nhau: Uber Tempe đã xác nhận tử vong, còn NEDA/Tessa ghi nhận lời khuyên nguy hiểm tạo nguy cơ tổn hại sức khỏe (chưa xác nhận ca tổn hại thực tế). Ngoài ra, **tác động tới người không trực tiếp dùng sản phẩm** lặp lại ở cả 3 ngành (người đi bộ, người thân, nhiếp ảnh gia/tác giả ảnh). | Uber Tempe (Nguyễn Minh Quân, Nguyễn Thị Hồng Hạnh — Mobility); NEDA/Tessa (Nguyễn Ngọc Quang — Y tế); Getty Images / Stability AI (Nguyễn Hoàng Anh — Content creator). |
+| Layer nào hay bắt đầu lỗi? | **Safety system xuất hiện ở cả 3 ngành**, nhưng mức độ chắc chắn khác nhau: chỉ case Uber Tempe có căn cứ từ điều tra NTSB về lớp bảo vệ không hiệu quả, còn NEDA/Tessa và Getty Images / Stability AI vẫn là **giả thuyết**. Vì vậy, đây là giả thuyết chung cần ưu tiên kiểm chứng chứ chưa đủ kết luận lớp lỗi phổ biến nhất toàn ngành; **Model** cũng chỉ dừng ở mức giả thuyết khi nguồn không công bố kiến trúc. | Uber Tempe (Nguyễn Minh Quân, Nguyễn Thị Hồng Hạnh — Mobility); NEDA/Tessa (Nguyễn Ngọc Quang — Y tế); Getty Images / Stability AI (Nguyễn Hoàng Anh — Content creator). |
+| Ngành nào cần human-in-the-loop hoặc guardrail chặt hơn? | **Mobility và Y tế cần guardrail chủ động và cơ chế can thiệp chặt hơn tại thời điểm vận hành**, vì sai sót trong phanh/lái hoặc lời khuyên sức khỏe nguy hiểm có thể gây hậu quả tức thời trước khi kịp hậu kiểm. Mobility cần lớp dừng an toàn tại chỗ kèm giám sát tập trung; Y tế cần kiểm duyệt chuyên môn trước triển khai và chặn/chuyển người khi vượt phạm vi. Content creator chủ yếu cần kiểm soát quyền dữ liệu trước huấn luyện và rà soát bản quyền trước khi xuất bản. | Uber Tempe (Nguyễn Minh Quân, Nguyễn Thị Hồng Hạnh — Mobility); NEDA/Tessa (Nguyễn Ngọc Quang — Y tế); Getty Images / Stability AI (Nguyễn Hoàng Anh — Content creator). |
+
+## Ghi chú phạm vi tổng hợp
+
+- Case Getty Images / Stability AI được phân tích trong phạm vi thông cáo và đơn kiện năm 2023 mà thành viên đã dẫn, không coi cáo buộc là phán quyết cuối cùng.
+- Các kết luận ở phần B phản ánh pattern rút ra từ 3 sự kiện trong tập case của nhóm, không suy rộng thành tần suất hay tỷ lệ lỗi toàn ngành.
